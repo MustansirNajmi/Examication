@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pydantic
+motor
+pymongo
+google-genai
+pydantic-settings
+python-dotenv
+python-jose
+bcrypt==4.0.1
+email-validator
+python-multipart
