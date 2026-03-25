@@ -42,5 +42,10 @@ def require_role(allowed_roles: list[UserRole]):
     return role_checker
 
 # Helper aliases for your routes
-get_current_writer = Depends(require_role([UserRole.writer, UserRole.admin]))
-get_current_admin = Depends(require_role([UserRole.admin]))
+
+# ----this two were giving error so i commented them out----
+# get_current_writer = Depends(require_role([UserRole.writer, UserRole.admin]))
+# get_current_admin = Depends(require_role([UserRole.admin]))
+
+get_current_writer = require_role([UserRole.writer, UserRole.admin])
+get_current_admin = require_role([UserRole.admin])

@@ -20,6 +20,52 @@ class UserCreate(UserBase):
     password: str
     role: UserRole = UserRole.reader
 
+class WriterRequestCreate(BaseModel):
+    name: str
+    email: EmailStr
+    password: str
+    qualification: str
+    reason: str
+
+class WriterRequestOut(BaseModel):
+    id: PyObjectId = Field(alias="_id")
+    name: str
+    email: EmailStr
+    qualification: str
+    reason: str
+    status: str
+    created_at: datetime
+    reviewed_at: Optional[datetime] = None
+    reviewed_by: Optional[PyObjectId] = None
+
+    model_config = ConfigDict(
+        populate_by_name=True,
+        arbitrary_types_allowed=True
+    )
+
+class WriterRequestCreate(BaseModel):
+    name: str
+    email: EmailStr
+    password: str
+    qualification: str
+    reason: str
+
+class WriterRequestOut(BaseModel):
+    id: PyObjectId = Field(alias="_id")
+    name: str
+    email: EmailStr
+    qualification: str
+    reason: str
+    status: str
+    created_at: datetime
+    reviewed_at: Optional[datetime] = None
+    reviewed_by: Optional[PyObjectId] = None
+
+    model_config = ConfigDict(
+        populate_by_name=True,
+        arbitrary_types_allowed=True
+    )
+
 class UserOut(UserBase):
     id: PyObjectId = Field(alias="_id")
     role: UserRole

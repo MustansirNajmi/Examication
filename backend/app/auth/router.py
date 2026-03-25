@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, status, Depends
 from fastapi.security import OAuth2PasswordRequestForm
 
-from app.auth.schemas import UserCreate, UserOut, Token
+from app.auth.schemas import UserCreate, UserOut, Token, WriterRequestCreate
 from app.auth.service import AuthService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -48,4 +48,21 @@ async def login(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password",
             headers={"WWW-Authenticate": "Bearer"},
+        )
+
+
+@router.post(
+    "/request-writer",
+    status_code=status.HTTP_201_CREATED
+)
+async def request_writer(request_data: WriterRequestCreate):
+    """
+    Public endpoint to request writer access.
+    """
+    try:
+        return await AuthService.create_writer_request(request_data)
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(e)
         )

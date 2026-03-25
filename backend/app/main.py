@@ -7,6 +7,7 @@ from app.core.config import settings
 
 from app.subjects.router import router as subject_router # Add this
 from app.auth.router import router as auth_router
+from app.admin.router import router as admin_router
 from app.questions.router import router as question_router
 from app.db.indexes import create_indexes
 from app.search.router import router as search_router
@@ -36,6 +37,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(admin_router)
 app.include_router(subject_router)
 app.include_router(question_router)
 app.include_router(search_router)
